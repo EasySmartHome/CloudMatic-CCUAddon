@@ -676,7 +676,7 @@ puts {
               <p>
                 Unsere Knowledge Base konnte Ihnen nicht weiterhelfen und Sie wünschen sich telefonische Hilfestellung bei einer technischen Angelegenheit?
                 <br><br>
-                Kein Problem, unser Support-Team steht Ihnen Montags bis Freitags von 10:00 - 12:00 Uhr und 13:00 - 17:00 Uhr zur Verfügung.
+                Kein Problem, unser Support-Team steht Ihnen zur Verfügung.
               </p>
             </div>
                         

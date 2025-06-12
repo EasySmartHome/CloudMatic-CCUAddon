@@ -227,7 +227,6 @@ puts {
           Neuer Weg 1<br>
           59505 Bad Sassendorf<br>
           Fon: +49 2921 370380<br>
-          (Mo.-Fr. 10:00-12:00 und 13:00-17:00 Uhr)<br>
           <a href="mailto:kontakt@easy-smarthome.de" class="grey-text text-lighten-4">kontakt@easy-smarthome.de</a>
         </p>
       </div>
