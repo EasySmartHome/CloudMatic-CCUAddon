@@ -312,7 +312,7 @@ if {$user_has_account == 1} {
       <!-- Headline -->
       <div class="row">
         <div class="col s12">
-          <h4>CloudMatic <sup><small>CCU</small></sup> Dashboard</h4>Hier haben Sie einen zentralen &Uuml;berblick auf Ihre pers&ouml;nlichen Daten und Zug&auml;nge.<br>
+          <h4>CloudMatic <sup><small>CCU</small></sup> Dashboard</h4>Hier wird eine Übersicht der Daten des verknüpften CloudMatic-Accounts angezeigt, der mit dieser Smarthome Zentrale verknüfpt ist.<br>
           <b>Hinweis</b>: es wird nur die Laufzeit der aktuellen Buchung angezeigt! Eventuelle Neubuchungen k&ouml;nnen online im <a href="https://www.cloudmatic.de/member/dashboard" target="_blank">Kundencenter</a> eingesehen werden.
         </div>
       </div>
@@ -438,7 +438,6 @@ if {$smarthomeliz == "Fehler beim Pr&uuml;fen der Lizenz oder keine Lizenz gebuc
             <div class="card-content black-text">
               <span class="card-title">Ihr Guthaben</span>
               <p>
-                Guthaben Standard SMS: <script>document.write(ssms);</script><br>
                 Guthaben Premium SMS: <script>document.write(psms);</script><br>
               </p>
             </div>
