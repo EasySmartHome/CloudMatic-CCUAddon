@@ -480,9 +480,6 @@ puts {
 set dienst unknown
 set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/dienst"]
 catch { [regexp -line {(.*)} $content dummy dienst] }
-set dienstngx unknown
-set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/dienstngx"]
-catch { [regexp -line {(.*)} $content dummy dienstngx] }
 set dienstzbx unknown
 set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/dienstzbx"]
 catch { [regexp -line {(.*)} $content dummy dienstzbx] }
@@ -527,44 +524,92 @@ puts {
         <h4>Zusatzdienste</h4>
       </div>
     </div>
+
     <div class="row">
       <div class="col s12">
-        <h6>Reverse Proxy</h6>
+        <h6>Netzwerkgeräte</h6>
 }
-if {$dienstngx == 0} {
+
+set nginx_running 0
+if {![catch {exec ps} psout] && [regexp {nginx: master} $psout]} {
+     set nginx_running 1
+}
+if {$nginx_running == 0} {
   puts {
-        Der Reverse Proxy Dienst ist nicht gestartet, erweiterte CloudMatic Dienste sind nicht aktiv.<br><br>
+        Der Dienst "Reverse Proxy" zur Nutzung der Netzwerkgeräte ist nicht gestartet.<br><br>
+        Damit die Netzwerkgeräte funktionieren können, muss der Dienst gestartet sein. Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> eingerichtet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://kb.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
         <a href="dienstanngx.cgi" class="waves-effect waves-light btn blue startservice" data-type="nginx"><i class="material-icons left">check_box</i>Dienst starten</a>
   }
 } else {
   puts {
-        Der Reverse proxy Dienst ist gestartet, erweiterte CloudMatic Dienste k&ouml;nnen genutzt werden.<br><br>
+        Der Dienst "Reverse Proxy" zur Nutzung der Netzwerkgeräte ist gestartet.
+        Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> bearbeitet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://kb.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
         <a href="dienstausngx.cgi" class="waves-effect waves-light btn blue stopservice" data-type="nginx"><i class="material-icons left">cancel</i>Dienst beenden</a>
   }
 }
+
 puts {
       </div>
     </div>
-<!--    <div class="divider"></div>
-    <div class="row">
-      <div class="col s12">
-        <h6>CloudMatic monitoring</h6>
 }
-if {$dienstzbx == 0} {
-  puts {
-        Der CloudMatic monitoring Dienst ist nicht gestartet, System&uuml;berwachung aus der Cloud ist nicht aktiv.<br><br>
-       <a href="dienstanzbx.cgi" class="waves-effect waves-light btn blue startservice" data-type="zbx"><i class="material-icons left">check_box</i>Dienst starten</a>
-  }
-} else {
-  puts {
-        Der CloudMatic monitoring Dienst ist gestartet, System&uuml;berwachung aus der Cloud kann genutzt werden.<br><br>
-        <a href="dienstauszbx.cgi" class="waves-effect waves-light btn blue stopservice" data-type="zbx"><i class="material-icons left">cancel</i>Dienst beenden</a>
-  }
-}
+
 puts {
-      </div>
-    </div> -->
+<div class="row">
+    <div class="col s12">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>Port für den Fernzugriff</th>
+            <th>Weiterleitung zu</th>
+          </tr>
+        </thead>
+        <tbody>
+}
+# Function to parse nginx.conf and extract server information
+proc parse_nginx_conf {filepath} {
+    set servers {}
+    set content [read [open $filepath]]
+    set current_port ""
+
+    foreach line [split $content "\n"] {
+        if {[regexp {listen\s+(\d+);} $line -> port]} {
+            if {$port != 85} {
+                set current_port $port
+            } else {
+                set current_port ""
+            }
+        } elseif {[regexp {proxy_pass\s+\"([^\"]+)\";} $line -> proxy_pass]} {
+              if {$current_port != ""} {
+                  lappend servers [list $current_port $proxy_pass]
+                  set current_port ""
+              }
+          }
+    }
+    return $servers
+}
+
+# Parse the nginx.conf file
+set servers [parse_nginx_conf "/etc/config/addons/mh/nginx.conf"]
+
+# Generate HTML table rows for each server
+
+if {[llength $servers] == 0} {
+    puts "<tr><td colspan='2'>Keine Netzwerkgeräte auf der Zentrale gefunden.</td></tr>"
+} else {
+  foreach server $servers {
+      set port [lindex $server 0]
+      set proxy_pass [lindex $server 1]
+      set link "https://${userid}.cloudmatic.de:${port}/"
+      puts "<tr><td><a href=\"$link\" target=\"_blank\">${port}</a></td><td><a href=\"$proxy_pass\" target=\"_blank\">${proxy_pass}</a></td></tr>"
+  }
+}
+
+puts {
+      </tbody>
+    </table>
+    </div>
   </div>
+</div>
 }
 
 #<!-- Beginn Tab 6 -->
