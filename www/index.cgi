@@ -10,7 +10,7 @@ set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/ids"]
 catch { [regexp -line {BidCoS-Address=(.*)} $content dummy bidcos] }
 
 set user_has_account unknown
-set base_url "meine-homematic.de"
+set base_url "cloudmatic.de"
 set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/mhcfg"]
 catch { [regexp -line {user_has_account=(.*)} $content dummy user_has_account] }
 catch { [regexp -line {base_url=(.*)} $content dummy base_url] }
