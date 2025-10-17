@@ -46,7 +46,7 @@ if { [info exists env(QUERY_STRING)] } {
     ## puts "Parameter processing"
     ## puts "$key - $val"
   }
-  set registerurl "https://www.meine-homematic.de/userapi.php?AUTHKEY=EZ37wshg37DH228shSHq&$env(QUERY_STRING)"
+  set registerurl "https://www.cloudmatic.de/userapi.php?AUTHKEY=EZ37wshg37DH228shSHq&$env(QUERY_STRING)"
   
 	if {[catch {exec /usr/bin/wget -q --no-check-certificate -O /tmp/result $registerurl } result]} {
 		# non-zero exit status, get it:

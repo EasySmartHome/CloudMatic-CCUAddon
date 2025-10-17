@@ -186,9 +186,6 @@ puts {
       <p>
         CloudMatic wird betrieben von der EASY SmartHome GmbH, <a href="https://www.easy-smarthome.de" target="_blank">www.easy-smarthome.de</a>
       </p>
-      <p>
-        <b>CloudMatic Connect</b> ist der neue Produktname f&uuml;r den "meine-homematic.de Premium VPN Zugang".
-      </p>
     </div>
   </div>
 }
@@ -289,7 +286,7 @@ $(document).ready(function() {
   $("#registerbutton").click(function() {
     if (!$("#registerform").valid()) { $("#error_modal").openModal(); } else {
       // check mail-address
-      $.post("https://www.meine-homematic.de/script/checkMailAddress.php", { mail: $("#MAIL").val() }).done(function(data) {
+      $.post("https://www.cloudmatic.de/script/checkMailAddress.php", { mail: $("#MAIL").val() }).done(function(data) {
         if (jQuery.parseJSON(data).result == 0) { // address exists
           $("#validation_error").html('Die von Ihnen angegebene EMail-Adresse ist leider schon registriert.<br><br>Sofern Sie eine weitere EMail-Adresse besitzen, geben Sie bitte diese an. Sollte dies nicht der Fall sein, k&ouml;nnen Sie sich bei diversen EMail-Anbietern (z.B. gmail, gmx) kostenfrei eine weitere Adresse registrieren.');
           $("#error_modal").openModal();
