@@ -1,0 +1,52 @@
+name: GUI update
+
+# A tag like v2025120601 (the version in the <title> of www/index.cgi) builds the GUI update
+# and attaches it to a GitHub release. Pull requests only build it.
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build guiupdate.tar.gz
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            scripts/build-guiupdate.sh "${GITHUB_REF_NAME}"
+          else
+            scripts/build-guiupdate.sh
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guiupdate
+          path: dist/
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: guiupdate
+          path: dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "GUI update ${GITHUB_REF_NAME}. MD5 of index.cgi: $(cat dist/index.cgi.md5)" \
+            dist/guiupdate.tar.gz dist/guiupdate.tar.gz.sha256 dist/index.cgi.md5
