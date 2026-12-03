@@ -10,7 +10,7 @@ set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/ids"]
 catch { [regexp -line {BidCoS-Address=(.*)} $content dummy bidcos] }
 
 set user_has_account unknown
-set base_url "meine-homematic.de"
+set base_url "cloudmatic.de"
 set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/mhcfg"]
 catch { [regexp -line {user_has_account=(.*)} $content dummy user_has_account] }
 catch { [regexp -line {base_url=(.*)} $content dummy base_url] }
@@ -29,7 +29,7 @@ puts {
     <link type="text/css" rel="stylesheet" href="css/cloudmatic.css"  media="screen,projection">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>CloudMatic (v2025120601)</title>
+    <title>CloudMatic (v2026031201)</title>
   </head>
 <body>
 <script>
@@ -312,7 +312,7 @@ if {$user_has_account == 1} {
       <!-- Headline -->
       <div class="row">
         <div class="col s12">
-          <h4>CloudMatic <sup><small>CCU</small></sup> Dashboard</h4>Hier haben Sie einen zentralen &Uuml;berblick auf Ihre pers&ouml;nlichen Daten und Zug&auml;nge.<br>
+          <h4>CloudMatic <sup><small>CCU</small></sup> Dashboard</h4>Hier wird eine Übersicht der Daten des verknüpften CloudMatic-Accounts angezeigt, der mit dieser Smarthome Zentrale verknüfpt ist.<br>
           <b>Hinweis</b>: es wird nur die Laufzeit der aktuellen Buchung angezeigt! Eventuelle Neubuchungen k&ouml;nnen online im <a href="https://www.cloudmatic.de/member/dashboard" target="_blank">Kundencenter</a> eingesehen werden.
         </div>
       </div>
@@ -438,7 +438,6 @@ if {$smarthomeliz == "Fehler beim Pr&uuml;fen der Lizenz oder keine Lizenz gebuc
             <div class="card-content black-text">
               <span class="card-title">Ihr Guthaben</span>
               <p>
-                Guthaben Standard SMS: <script>document.write(ssms);</script><br>
                 Guthaben Premium SMS: <script>document.write(psms);</script><br>
               </p>
             </div>
@@ -480,9 +479,6 @@ puts {
 set dienst unknown
 set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/dienst"]
 catch { [regexp -line {(.*)} $content dummy dienst] }
-set dienstngx unknown
-set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/dienstngx"]
-catch { [regexp -line {(.*)} $content dummy dienstngx] }
 set dienstzbx unknown
 set content [::HomeMatic::Util::LoadFile "/etc/config/addons/mh/dienstzbx"]
 catch { [regexp -line {(.*)} $content dummy dienstzbx] }
@@ -527,44 +523,92 @@ puts {
         <h4>Zusatzdienste</h4>
       </div>
     </div>
+
     <div class="row">
       <div class="col s12">
-        <h6>Reverse Proxy</h6>
+        <h6>Netzwerkgeräte</h6>
 }
-if {$dienstngx == 0} {
+
+set nginx_running 0
+if {![catch {exec ps} psout] && [regexp {nginx: master} $psout]} {
+     set nginx_running 1
+}
+if {$nginx_running == 0} {
   puts {
-        Der Reverse Proxy Dienst ist nicht gestartet, erweiterte CloudMatic Dienste sind nicht aktiv.<br><br>
+        Der Dienst "Reverse Proxy" zur Nutzung der Netzwerkgeräte ist nicht gestartet.<br><br>
+        Damit die Netzwerkgeräte funktionieren können, muss der Dienst gestartet sein. Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> eingerichtet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://docs.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
         <a href="dienstanngx.cgi" class="waves-effect waves-light btn blue startservice" data-type="nginx"><i class="material-icons left">check_box</i>Dienst starten</a>
   }
 } else {
   puts {
-        Der Reverse proxy Dienst ist gestartet, erweiterte CloudMatic Dienste k&ouml;nnen genutzt werden.<br><br>
+        Der Dienst "Reverse Proxy" zur Nutzung der Netzwerkgeräte ist gestartet.
+        Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> bearbeitet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://docs.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
         <a href="dienstausngx.cgi" class="waves-effect waves-light btn blue stopservice" data-type="nginx"><i class="material-icons left">cancel</i>Dienst beenden</a>
   }
 }
+
 puts {
       </div>
     </div>
-<!--    <div class="divider"></div>
-    <div class="row">
-      <div class="col s12">
-        <h6>CloudMatic monitoring</h6>
 }
-if {$dienstzbx == 0} {
-  puts {
-        Der CloudMatic monitoring Dienst ist nicht gestartet, System&uuml;berwachung aus der Cloud ist nicht aktiv.<br><br>
-       <a href="dienstanzbx.cgi" class="waves-effect waves-light btn blue startservice" data-type="zbx"><i class="material-icons left">check_box</i>Dienst starten</a>
-  }
-} else {
-  puts {
-        Der CloudMatic monitoring Dienst ist gestartet, System&uuml;berwachung aus der Cloud kann genutzt werden.<br><br>
-        <a href="dienstauszbx.cgi" class="waves-effect waves-light btn blue stopservice" data-type="zbx"><i class="material-icons left">cancel</i>Dienst beenden</a>
-  }
-}
+
 puts {
-      </div>
-    </div> -->
+<div class="row">
+    <div class="col s12">
+      <table class="striped">
+        <thead>
+          <tr>
+            <th>Port für den Fernzugriff</th>
+            <th>Weiterleitung zu</th>
+          </tr>
+        </thead>
+        <tbody>
+}
+# Function to parse nginx.conf and extract server information
+proc parse_nginx_conf {filepath} {
+    set servers {}
+    set content [read [open $filepath]]
+    set current_port ""
+
+    foreach line [split $content "\n"] {
+        if {[regexp {listen\s+(\d+);} $line -> port]} {
+            if {$port != 85} {
+                set current_port $port
+            } else {
+                set current_port ""
+            }
+        } elseif {[regexp {proxy_pass\s+\"([^\"]+)\";} $line -> proxy_pass]} {
+              if {$current_port != ""} {
+                  lappend servers [list $current_port $proxy_pass]
+                  set current_port ""
+              }
+          }
+    }
+    return $servers
+}
+
+# Parse the nginx.conf file
+set servers [parse_nginx_conf "/etc/config/addons/mh/nginx.conf"]
+
+# Generate HTML table rows for each server
+
+if {[llength $servers] == 0} {
+    puts "<tr><td colspan='2'>Keine Netzwerkgeräte auf der Zentrale gefunden.</td></tr>"
+} else {
+  foreach server $servers {
+      set port [lindex $server 0]
+      set proxy_pass [lindex $server 1]
+      set link "https://${userid}.cloudmatic.de:${port}/"
+      puts "<tr><td><a href=\"$link\" target=\"_blank\">${port}</a></td><td><a href=\"$proxy_pass\" target=\"_blank\">${proxy_pass}</a></td></tr>"
+  }
+}
+
+puts {
+      </tbody>
+    </table>
+    </div>
   </div>
+</div>
 }
 
 #<!-- Beginn Tab 6 -->
@@ -658,7 +702,7 @@ puts {
             </div>
                         
             <div class="card-action">
-                <script>document.write('<a href="http://kb.easy-smarthome.de/Start" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">live_help</i>Zur Knowledge Base</a>
+                <script>document.write('<a href="https://docs.easy-smarthome.de/CloudMatic/Start/" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">live_help</i>Zur Knowledge Base</a>
             </div>
               
         </div>           
@@ -699,7 +743,7 @@ puts {
             </div>
                         
             <div class="card-action">
-                <script>document.write('<a href="https://support.easy-smarthome.de/supportrequest.html" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">content_paste</i>Supportanfrage stellen</a>
+                <script>document.write('<a href="https://support.easy-smarthome.de/anfrage" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">content_paste</i>Supportanfrage stellen</a>
             </div>
               
         </div>           
@@ -751,27 +795,27 @@ puts {
       <div class="col l4 s12">
         <h5 class="white-text">Kontakt</h5>
         <p class="grey-text text-lighten-4">
-          EASY SmartHome GmbH<br>
-          Neuer Weg 1<br>
-          59505 Bad Sassendorf<br>
+          easy smarthome GmbH<br>
+          Behringstraße 10<br>
+          82152 Planegg<br>
           <br>
           <a href="#!" class="cm-nav grey-text text-lighten-4" style="text-decoration:underline;" data-content="support">Support erhalten</a>
         </p>
       </div>
       <div class="col l8 s12">
-        <h5 class="white-text">CloudMatic <sup>by EASY SmartHome GmbH</sup></h5>
+        <h5 class="white-text">CloudMatic <sup>by easy smarthome GmbH</sup></h5>
         <p class="grey-text text-lighten-4">
           &Uuml;ber CloudMatic erhalten Sie einen sicheren Fernzugriff auf Ihre Haussteuerung.
           Greifen Sie &uuml;ber das Internet auf Ihre Haussteuerung zu - ganz ohne Portweiterleitungen, Firewallfreischaltungen, DynDNS Einrichtungen. etc.
           <br><br>
-          <a href="http://go.cloudmatic.de/products" class="grey-text text-lighten-4" target="_blank" style="text-decoration:underline;">Komplette CloudMatic Produkt&uuml;bersicht</a>
+          <a href="https://go.cloudmatic.de/products" class="grey-text text-lighten-4" target="_blank" style="text-decoration:underline;">Komplette CloudMatic Produkt&uuml;bersicht</a>
         </p>
       </div>
     </div>
   </div>
   <div class="footer-copyright">
     <div class="container">
-    Copyright &copy; <script>document.write(jahr);</script> by <a href="http://www.easy-smarthome.de" target="_blank" class="white-text">EASY SmartHome GmbH</a>
+    Copyright &copy; <script>document.write(jahr);</script> by <a href="https://www.easy-smarthome.de" target="_blank" class="white-text">easy smarthome GmbH</a>
     </div>
   </div>
 </footer>
