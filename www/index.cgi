@@ -29,7 +29,7 @@ puts {
     <link type="text/css" rel="stylesheet" href="css/cloudmatic.css"  media="screen,projection">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>CloudMatic (v2025120601)</title>
+    <title>CloudMatic (v2026031201)</title>
   </head>
 <body>
 <script>
@@ -536,13 +536,13 @@ if {![catch {exec ps} psout] && [regexp {nginx: master} $psout]} {
 if {$nginx_running == 0} {
   puts {
         Der Dienst "Reverse Proxy" zur Nutzung der Netzwerkgeräte ist nicht gestartet.<br><br>
-        Damit die Netzwerkgeräte funktionieren können, muss der Dienst gestartet sein. Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> eingerichtet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://kb.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
+        Damit die Netzwerkgeräte funktionieren können, muss der Dienst gestartet sein. Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> eingerichtet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://docs.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
         <a href="dienstanngx.cgi" class="waves-effect waves-light btn blue startservice" data-type="nginx"><i class="material-icons left">check_box</i>Dienst starten</a>
   }
 } else {
   puts {
         Der Dienst "Reverse Proxy" zur Nutzung der Netzwerkgeräte ist gestartet.
-        Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> bearbeitet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://kb.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
+        Netzwerkgeräte können im <a href='https://www.cloudmatic.de/member/settings_netdevice' target='_blank'>Kundenbereich unter Netzwerkgeräte</a> bearbeitet werden. Weitere Informationen zur Einrichtung findet sich in der <a href="https://docs.easy-smarthome.de/CloudMatic/Connect/Netzwerkgeraete/" target='_blank'>Dokumentation</a>.<br><br>
         <a href="dienstausngx.cgi" class="waves-effect waves-light btn blue stopservice" data-type="nginx"><i class="material-icons left">cancel</i>Dienst beenden</a>
   }
 }
@@ -702,7 +702,7 @@ puts {
             </div>
                         
             <div class="card-action">
-                <script>document.write('<a href="http://kb.easy-smarthome.de/Start" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">live_help</i>Zur Knowledge Base</a>
+                <script>document.write('<a href="https://docs.easy-smarthome.de/CloudMatic/Start/" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">live_help</i>Zur Knowledge Base</a>
             </div>
               
         </div>           
@@ -743,7 +743,7 @@ puts {
             </div>
                         
             <div class="card-action">
-                <script>document.write('<a href="https://support.easy-smarthome.de/supportrequest.html" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">content_paste</i>Supportanfrage stellen</a>
+                <script>document.write('<a href="https://support.easy-smarthome.de/anfrage" target="_blank" class="waves-effect waves-light btn blue">');</script><i class="material-icons left">content_paste</i>Supportanfrage stellen</a>
             </div>
               
         </div>           
@@ -795,27 +795,27 @@ puts {
       <div class="col l4 s12">
         <h5 class="white-text">Kontakt</h5>
         <p class="grey-text text-lighten-4">
-          EASY SmartHome GmbH<br>
-          Neuer Weg 1<br>
-          59505 Bad Sassendorf<br>
+          easy smarthome GmbH<br>
+          Behringstraße 10<br>
+          82152 Planegg<br>
           <br>
           <a href="#!" class="cm-nav grey-text text-lighten-4" style="text-decoration:underline;" data-content="support">Support erhalten</a>
         </p>
       </div>
       <div class="col l8 s12">
-        <h5 class="white-text">CloudMatic <sup>by EASY SmartHome GmbH</sup></h5>
+        <h5 class="white-text">CloudMatic <sup>by easy smarthome GmbH</sup></h5>
         <p class="grey-text text-lighten-4">
           &Uuml;ber CloudMatic erhalten Sie einen sicheren Fernzugriff auf Ihre Haussteuerung.
           Greifen Sie &uuml;ber das Internet auf Ihre Haussteuerung zu - ganz ohne Portweiterleitungen, Firewallfreischaltungen, DynDNS Einrichtungen. etc.
           <br><br>
-          <a href="http://go.cloudmatic.de/products" class="grey-text text-lighten-4" target="_blank" style="text-decoration:underline;">Komplette CloudMatic Produkt&uuml;bersicht</a>
+          <a href="https://go.cloudmatic.de/products" class="grey-text text-lighten-4" target="_blank" style="text-decoration:underline;">Komplette CloudMatic Produkt&uuml;bersicht</a>
         </p>
       </div>
     </div>
   </div>
   <div class="footer-copyright">
     <div class="container">
-    Copyright &copy; <script>document.write(jahr);</script> by <a href="http://www.easy-smarthome.de" target="_blank" class="white-text">EASY SmartHome GmbH</a>
+    Copyright &copy; <script>document.write(jahr);</script> by <a href="https://www.easy-smarthome.de" target="_blank" class="white-text">easy smarthome GmbH</a>
     </div>
   </div>
 </footer>

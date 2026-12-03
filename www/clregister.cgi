@@ -76,7 +76,7 @@ puts {
       <p>
         Nach Ablauf des Testzeitraums werden die Premium Funktionen (sicherer Fernzugriff, SmartHome Fernbedienung) automatisch deaktiviert. 
         Mail, Push und SMS k&ouml;nnen weiter genutzt werden. Sie k&ouml;nnen die erweiterten Funktionen jederzeit online frei schalten. 
-        Die passende Lizenz erhalten Sie bei einem EASY SmartHome Partner oder direkt online im CloudMatic Portal.
+        Die passende Lizenz erhalten Sie bei einem easy smarthome Partner oder direkt online im CloudMatic Portal.
       </p>
     </div>
   </div>
@@ -184,7 +184,7 @@ puts {
         Sie sich f&uuml;r ein CloudMatic Konto registrieren, auch wenn Sie die Premium VPN Dienste CloudMatic Connect nicht nutzen m&ouml;chten.
       </p>
       <p>
-        CloudMatic wird betrieben von der EASY SmartHome GmbH, <a href="https://www.easy-smarthome.de" target="_blank">www.easy-smarthome.de</a>
+        CloudMatic wird betrieben von der easy smarthome GmbH, <a href="https://www.easy-smarthome.de" target="_blank">www.easy-smarthome.de</a>
       </p>
     </div>
   </div>
@@ -220,15 +220,15 @@ puts {
       <div class="col l4 s12">
         <h5 class="white-text">Kontakt</h5>
         <p class="grey-text text-lighten-4">
-          EASY SmartHome GmbH<br>
-          Neuer Weg 1<br>
-          59505 Bad Sassendorf<br>
+          easy smarthome GmbH<br>
+          Behringstraße 10<br>
+          82152 Planegg<br>
           Fon: +49 2921 370380<br>
           <a href="mailto:kontakt@easy-smarthome.de" class="grey-text text-lighten-4">kontakt@easy-smarthome.de</a>
         </p>
       </div>
       <div class="col l8 s12">
-        <h5 class="white-text">CloudMatic <sup>by EASY SmartHome GmbH</sup></h5>
+        <h5 class="white-text">CloudMatic <sup>by easy smarthome GmbH</sup></h5>
         <p class="grey-text text-lighten-4">
           &Uuml;ber CloudMatic erhalten Sie einen sicheren Fernzugriff auf Ihre Haussteuerung.
           Greifen Sie &uuml;ber das Internet auf Ihre Haussteuerung zu - ganz ohne Portweiterleitungen, Firewallfreischaltungen, DynDNS Einrichtungen. etc.
@@ -240,7 +240,7 @@ puts {
   </div>
   <div class="footer-copyright">
     <div class="container">
-    Copyright &copy; <script>document.write(jahr);</script> by <a href="http://www.easy-smarthome.de" target="_blank" class="white-text">EASY SmartHome GmbH</a>
+    Copyright &copy; <script>document.write(jahr);</script> by <a href="https://www.easy-smarthome.de" target="_blank" class="white-text">easy smarthome GmbH</a>
     </div>
   </div>
 </footer>
