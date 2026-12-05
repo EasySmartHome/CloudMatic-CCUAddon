@@ -59,17 +59,11 @@ fi
 
 
 
+# check add. crontab entries (persistent and running crontab)
+croncheck=`/bin/sh $USER_DIR/addcron.sh`
+
 dienst=`/bin/busybox cat $USER_DIR/dienst`
 if [ $dienst -ge 1 ] ; then
-  # check add. crontab entries
-  croncheck=`/bin/sh $USER_DIR/addcron.sh`
-	if [ -s /usr/local/crontabs/root ]; then
-		cat /usr/local/crontabs/root | grep -v "/usr/local/etc/config/addons/mh/cloudmaticcheck.sh" | sort | uniq >/tmp/crontab.$$
-		if [ -s /tmp/crontab.$$ ]; then
-			mv /tmp/crontab.$$ /usr/local/crontabs/root
-		fi
-	fi
-	(crontab -l 2>/dev/null; echo "0 */6 * * * /bin/sh /usr/local/etc/config/addons/mh/cloudmaticcheck.sh >> /dev/null") | crontab -
   # autostart vpn service
   dohammer=`/bin/sh $USER_DIR/loophammer.sh`
 fi

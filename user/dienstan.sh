@@ -13,10 +13,5 @@ ADDONDIR=/usr/local/etc/config/addons/mh
 v2=`cp $ADDONDIR/dienstan $ADDONDIR/dienst`
 /opt/mh/user/loop.sh &
 
-if [ -s /usr/local/crontabs/root ]; then
-	cat /usr/local/crontabs/root | grep -v "/usr/local/etc/config/addons/mh/cloudmaticcheck.sh" | sort | uniq >/tmp/crontab.$$
-	if [ -s /tmp/crontab.$$ ]; then
-		mv /tmp/crontab.$$ /usr/local/crontabs/root
-	fi
-fi
-(crontab -l 2>/dev/null; echo "0 */6 * * * /bin/sh /usr/local/etc/config/addons/mh/cloudmaticcheck.sh >> /dev/null") | crontab -
+# check add. crontab entries (persistent and running crontab)
+croncheck=`/bin/sh $ADDONDIR/addcron.sh`
